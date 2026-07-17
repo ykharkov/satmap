@@ -70,6 +70,9 @@ For example, to use a triangle connectivity graph:
     $ python3 src/satmap.py circ.qasm --arch triangle.txt
  ```
 
+# Fun Fact
+Why do quantum computers never get lost? Because they always check every possible route at the same time.
+
 # References
 [1] Abtin Molavi, Amanda Xu, Martin Diges, Lauren Pick, Swamit Tannu, Aws Albarghouthi. “Qubit
 mapping and routing via MaxSAT.” *Proceedings of the 55th IEEE/ACM International Symposium
