@@ -59,6 +59,37 @@ The choices for options include:
 + ``--timeout <int>``: Sets a total budget (in seconds) for the MaxSAT solver."
 + ``--output_path <file_path>``: Sets a path for saving the output circuit. By default, SATMap writes the result of mapping and routing "fname.qasm" to a file in the home directory called "mapped_fname.qasm."
 
+# Example QASM Circuit
+Below is a small example QASM circuit (`examples/4mod5-v0_18.qasm`) that can be used as input to SATMap:
+```qasm
+OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[16];
+creg c[16];
+x q[0];
+x q[1];
+h q[4];
+t q[0];
+t q[3];
+t q[4];
+cx q[3],q[0];
+cx q[4],q[3];
+cx q[0],q[4];
+tdg q[3];
+cx q[0],q[3];
+tdg q[0];
+tdg q[3];
+t q[4];
+cx q[4],q[3];
+cx q[0],q[4];
+cx q[3],q[0];
+h q[4];
+```
+To map this circuit onto the IBM Tokyo architecture:
+```
+$ python3 src/satmap.py examples/4mod5-v0_18.qasm --arch tokyo
+```
+
 # Custom Architectures
 SATMap includes the "brick-like" 20-qubit IBM Tokyo and heavy-hexagonal 27-qubit IBM Toronto connectivity graphs. It also provides functions for generating linear and nearest-neighbor connectivity graphs with arbitrary dimensions. 
 
