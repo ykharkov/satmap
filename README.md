@@ -101,6 +101,38 @@ For example, to use a triangle connectivity graph:
     $ python3 src/satmap.py circ.qasm --arch triangle.txt
  ```
 
+## Example: Google Sycamore Topology
+Google's Sycamore processor uses a 54-qubit (53 usable) grid topology where qubits are arranged in a rectangular lattice with nearest-neighbor connectivity. Each internal qubit connects to up to 4 neighbors (up, down, left, right).
+
+The Sycamore chip layout can be described as a 6×9 grid with certain qubits removed. Below is an edge list representation of a simplified 12-qubit subset of the Sycamore topology (a 3×4 grid) that can be used with SATMap:
+```
+$ cat sycamore_subset.txt
+[[0,1,0,1,0,0,0,0,0,0,0,0],
+ [1,0,1,0,1,0,0,0,0,0,0,0],
+ [0,1,0,0,0,1,0,0,0,0,0,0],
+ [1,0,0,0,1,0,1,0,0,0,0,0],
+ [0,1,0,1,0,1,0,1,0,0,0,0],
+ [0,0,1,0,1,0,0,0,1,0,0,0],
+ [0,0,0,1,0,0,0,1,0,1,0,0],
+ [0,0,0,0,1,0,1,0,1,0,1,0],
+ [0,0,0,0,0,1,0,1,0,0,0,1],
+ [0,0,0,0,0,0,1,0,0,0,1,0],
+ [0,0,0,0,0,0,0,1,0,1,0,1],
+ [0,0,0,0,0,0,0,0,1,0,1,0]]
+$ python3 src/satmap.py circ.qasm --arch sycamore_subset.txt
+```
+The qubit layout for this subset corresponds to:
+```
+0 — 1 — 2
+|   |   |
+3 — 4 — 5
+|   |   |
+6 — 7 — 8
+|   |   |
+9 —10 —11
+```
+For the full 53-qubit Sycamore processor, generate the complete adjacency matrix following the same nearest-neighbor grid pattern with the appropriate qubit removals.
+
 # Fun Fact
 Why do quantum computers never get lost? Because they always check every possible route at the same time.
 
